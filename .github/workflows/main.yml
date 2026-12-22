@@ -12,15 +12,25 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Set JAVA_HOME explicitly
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> $GITHUB_ENV
+          echo "$JAVA_HOME_17_X64/bin" >> $GITHUB_PATH
+          java -version
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
-      - run: flutter create --platforms=android --project-name mera_app --org com.example.meraapp .
+      - run: flutter create --platforms=android --project-name hi_test_app --org com.example.meraapp .
       - run: flutter pub get
       - run: flutter build apk --debug
       - uses: actions/upload-artifact@v4
         with:
           name: hi-test-apk
           path: build/app/outputs/flutter-apk/app-debug.apk
+
 
