@@ -16,7 +16,7 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
-      - run: flutter create --platforms=android --org com.example.meraapp .
+      - run: flutter create --platforms=android --project-name mera_app --org com.example.meraapp .
       - run: flutter pub get
       - run: flutter build apk --debug
       - uses: actions/upload-artifact@v4
